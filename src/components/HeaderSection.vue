@@ -50,7 +50,7 @@ onMounted(() => {
 });
 
 function onImgLoad(image) {
-  image === "image1" ? (image1Loaded = true) : (image2Loaded = true);
+  image === "image1" ? (image1Loaded.value = true) : (image2Loaded.value = true);
 
   if (image1Loaded && image2Loaded) {
     setTimeout(() => {
