@@ -1,5 +1,5 @@
 <template>
-  <div class="portfolio-page">
+  <div class="portfolio-page" v-if="portfolioItem">
     <section class="portfolio-banner">
       <h1>{{ portfolioItem.title }}</h1>
     </section>

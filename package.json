@@ -5,7 +5,8 @@
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
-    "lint": "vue-cli-service lint"
+    "lint": "vue-cli-service lint",
+    "test:unit": "cypress run --component"
   },
   "dependencies": {
     "core-js": "^3.49.0",
@@ -60,7 +61,8 @@
         },
         "globals": {
           "cy": "readonly",
-          "Cypress": "readonly"
+          "Cypress": "readonly",
+          "expect": "readonly"
         }
       }
     ]
