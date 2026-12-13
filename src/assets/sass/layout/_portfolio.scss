@@ -49,8 +49,14 @@
       border: solid 8px white;
       box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
 
-      &:hover > .card-hover {
+      &:hover > .card-hover,
+      &:focus-visible > .card-hover {
         opacity: 1;
+      }
+
+      &:focus-visible {
+        outline: 3px solid $brown;
+        outline-offset: 3px;
       }
 
       .card-hover {
@@ -74,6 +80,15 @@
           color: rgba(255, 255, 255, 0.9);
           text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2);
           border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .role {
+          display: block;
+          margin: -10px 0 12px;
+          font-size: 12px;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          color: $bright-green;
         }
 
         span {
@@ -120,11 +135,29 @@
       font-size: 2.5rem;
       color: white;
     }
+
+    .portfolio-meta {
+      margin: 15px 0 0;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      color: $bright-green;
+    }
+  }
+
+  .portfolio-summary {
+    max-width: 900px;
+    margin: 60px auto 0;
+    padding: 0 20px;
+    font-size: 1.05rem;
+    line-height: 1.7rem;
+    text-align: center;
+    color: $white;
   }
 
   .portfolio-labels {
     max-width: 900px;
-    margin: 80px auto 0;
+    margin: 40px auto 0;
+    list-style: none;
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
@@ -138,7 +171,6 @@
       padding: 8px 12px;
       border-radius: 20px;
       font-size: 0.9rem;
-      text-transform: capitalize;
     }
   }
 
@@ -178,9 +210,35 @@
         flex: 1 1 50%;
         max-width: 550px;
         padding: 40px 20px;
+
+        h2 {
+          font-size: 1.6rem;
+          line-height: 2.1rem;
+          margin-bottom: 16px;
+        }
+
         p {
           margin-bottom: 16px;
         }
+
+        .visit-site {
+          display: inline-block;
+          margin-top: 8px;
+          padding: 8px 18px;
+          border-radius: 20px;
+          background-color: $light-green;
+          color: $white;
+          font-weight: bold;
+
+          &:hover {
+            background-color: $green-hover;
+          }
+        }
+      }
+
+      &.no-media .portfolio-description {
+        max-width: 900px;
+        margin: 0 auto;
       }
     }
   }

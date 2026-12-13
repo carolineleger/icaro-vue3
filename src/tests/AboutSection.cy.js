@@ -7,9 +7,9 @@ describe("<AboutSection />", () => {
       cy.wrap($a).should("have.attr", "href", "CV.pdf");
       cy.wrap($a).should("have.attr", "target", "_blank");
     });
-    cy.get("h2").should(
-      "contain.text",
-      "I'm also a senior front-end developer and team lead"
-    );
+    cy.get("h1")
+      .should("have.length", 1)
+      .and("contain.text", "Caroline Leger")
+      .and("contain.text", "senior front-end developer and team lead");
   });
 });

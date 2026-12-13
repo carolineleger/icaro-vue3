@@ -19,10 +19,17 @@
       <table>
         <tr>
           <td width="45%" class="about-CV">
-            <h2 class="wow fadeIn">
-              I'm also a senior front-end developer and team lead with an eye for design
-            </h2>
-            <a href="CV.pdf" target="_blank" class="cy-CV">
+            <h1 class="about-title wow fadeIn">
+              <span class="name">Caroline Leger</span>
+              I'm also a senior front-end developer and team lead with an eye
+              for design
+            </h1>
+            <a
+              href="CV.pdf"
+              target="_blank"
+              class="cy-CV"
+              aria-label="Download Caroline Leger's CV (PDF)"
+            >
               <div class="wow button rubberBand" data-wow-delay="1s">
                 Download CV
               </div>
@@ -30,18 +37,61 @@
 
             <div class="couch-container"></div>
             <div class="wow blink light"></div>
-            <a href="CV.pdf" target="_blank" class="cy-CV"
+            <a
+              href="CV.pdf"
+              target="_blank"
+              class="cy-CV"
+              aria-label="Download Caroline Leger's CV (PDF)"
               ><div class="wow eye-blink totoro-eyes"></div
             ></a>
           </td>
 
           <td width="55%" class="about-description wow fadeIn">
-            <b>About me:</b> Originally from France and now based in the Brisbane area, I’m a front-end developer with a strong focus on building clean, accessible, and engaging web experiences. Over the past decade, I’ve worked across different countries and industries, combining design sensibility with technical problem-solving to bring ideas to life on the web.
-            <br />
             <p>
-              I enjoy working with modern frameworks like React and Vue, and I’m always exploring new ways to make the front-end more efficient and enjoyable to use. I’ve also led website migrations to headless architectures — most recently moving multiple WordPress sites at Mable to Contentful, a project with 1000+ pages, multiple teams, and a tight timeline.
-            </p><p>
-              Outside of work, I like reading, writing, binge-watching movies and shows, and occasionally defying gravity with aerial arts or rock climbing.
+              <b>About me:</b> I'm a senior front-end developer and team lead
+              based in the Brisbane area, Queensland (Australian citizen),
+              with 10+ years of experience across France, the UK, India and
+              Australia. I build clean, accessible and fast web experiences,
+              combining a design background with solid engineering.
+            </p>
+            <p>
+              I'm currently Website Lead at Mable, where I lead a team of 3 junior,
+              mid-level and senior developers and set the technical direction
+              and planning. We migrated four WordPress sites — 1,000+ pages,
+              multiple teams, a tight timeline — to Next.js and Contentful,
+              delivered on time. Because many of Mable's users live with
+              disability, accessibility (WCAG audits, screen reader testing,
+              automated a11y tests) is central to my work, alongside
+              performance and SEO. We also use Claude Code skills and plugins
+              day to day — from generating Contentful components during the
+              migration to taking simple Jira tickets through implementation
+              and review.
+            </p>
+            <p>
+              On the side, I design, build and run my own full-stack products
+              with Next.js, Supabase and Vercel —
+              <a href="https://storytodiefor.com" target="_blank" rel="noopener"
+                >StoryToDieFor</a
+              >
+              and
+              <a href="https://palerte.fr" target="_blank" rel="noopener"
+                >PALerte</a
+              >
+              — using AI-assisted development (Claude Code) day to day.
+            </p>
+            <p class="about-skills">
+              <b>Core skills:</b> React, Next.js, TypeScript, JavaScript,
+              Vue.js, Angular, HTML/CSS/Sass, Tailwind, headless CMS
+              (Contentful, Storyblok, Shopify Hydrogen), accessibility (WCAG),
+              web performance &amp; SEO, Storybook, Jest, Playwright, Cypress,
+              Supabase, AWS, CI/CD with GitHub Actions, team leadership and
+              mentoring.<br />
+              <b>Languages:</b> French (native), English (fluent).
+            </p>
+            <p>
+              Outside of work, I like reading, writing, binge-watching movies
+              and shows, and occasionally defying gravity with aerial arts or
+              rock climbing.
             </p>
           </td>
         </tr>

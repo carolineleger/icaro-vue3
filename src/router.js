@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 import HomePage from "./components/pages/HomePage.vue";
 import PortfolioPage from "./components/pages/PortfolioPage.vue";
+import { setPageMeta, metaForRoute } from "./seo";
 
 const routes = [
   {
@@ -37,6 +38,10 @@ const router = createRouter({
 
     return { top: 0 };
   },
+});
+
+router.afterEach((to) => {
+  setPageMeta(metaForRoute(to));
 });
 
 export default router;

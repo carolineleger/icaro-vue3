@@ -84,7 +84,8 @@ img[lazy="loaded"] {
 }
 
 h1,
-h3 {
+h3,
+.section-title {
   color: $dark-brown;
   padding: 0px;
   letter-spacing: 1.5px;
@@ -95,7 +96,8 @@ h3 {
   margin: 0;
 }
 
-h2 {
+h2,
+.about-title {
   font-family: "Handlee", sans-serif;
   font-size: 2.5em;
   margin: 0px;
@@ -103,4 +105,34 @@ h2 {
   color: $bright-green;
   line-height: 1.4em;
   text-align: left;
+}
+
+// Heading semantics vs. look: the page h1 (About) keeps the h2 look,
+// section titles are h2 but keep the big centered h1 look.
+.about-title {
+  font-weight: normal;
+
+  .name {
+    display: block;
+    font-size: 0.55em;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: $white;
+  }
+}
+
+.section-title {
+  line-height: normal;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

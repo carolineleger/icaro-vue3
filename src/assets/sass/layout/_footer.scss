@@ -110,3 +110,34 @@
     z-index: 0;
   }
 }
+
+.footer-wrapper .footer-links {
+  // Sits on the floor band, clear of the illustration's copyright text.
+  @include position(absolute, null, 40px, 30px, null);
+  z-index: 2;
+  text-align: right;
+  font-size: 0.85em;
+  letter-spacing: 1px;
+  color: $white;
+
+  a {
+    color: $white;
+    padding: 0 6px;
+
+    &:hover,
+    &:focus-visible {
+      color: $bright-green;
+    }
+  }
+}
+
+@media screen and (max-width: 1100px) {
+  .footer-wrapper .footer-links {
+    right: 0;
+    left: 0;
+    bottom: 8px;
+    text-align: center;
+    background: rgba(53, 32, 33, 0.85);
+    padding: 4px 0;
+  }
+}

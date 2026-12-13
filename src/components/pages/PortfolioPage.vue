@@ -1,46 +1,72 @@
 <template>
-  <div class="portfolio-page" v-if="portfolioItem">
+  <main class="portfolio-page" v-if="portfolioItem">
     <section class="portfolio-banner">
       <h1>{{ portfolioItem.title }}</h1>
+      <p class="portfolio-meta">
+        <span>{{ portfolioItem.role }}</span>
+        <span v-if="portfolioItem.company !== portfolioItem.title">
+          · {{ portfolioItem.company }}</span
+        >
+        <span> · {{ portfolioItem.period }}</span>
+      </p>
     </section>
 
-    <div class="portfolio-labels">
-      <div class="label" v-for="label in portfolioItem.labels" :key="label">
+    <p class="portfolio-summary">{{ portfolioItem.summary }}</p>
+
+    <ul class="portfolio-labels" aria-label="Technologies and skills">
+      <li class="label" v-for="label in portfolioItem.labels" :key="label">
         {{ label }}
-      </div>
-    </div>
+      </li>
+    </ul>
 
     <div class="portfolio-content">
-      <div
+      <article
         class="portfolio-item"
         v-for="(item, index) in portfolioItem.content[0].items"
-        :key="item.title"
-        :class="{ reverse: index % 2 !== 0 }"
+        :key="index"
+        :class="{
+          reverse: index % 2 !== 0,
+          'no-media': !item.image && !item.video,
+        }"
       >
-        <div class="portfolio-media">
-          <template v-if="item.image">
-            <img
-              :src="require(`@/assets/images/${item.image}`)"
-              :alt="item.title"
-            />
-          </template>
-          <template v-else-if="item.video">
-            <video
-              :src="require(`@/assets/images/${item.video}`)"
-              type="video/webm"
-              controls
-              autoplay
-              muted
-            ></video>
-          </template>
+        <div class="portfolio-media" v-if="item.image || item.video">
+          <img
+            v-if="item.image"
+            :src="require(`@/assets/images/${item.image}`)"
+            :alt="item.alt || item.title"
+            loading="lazy"
+          />
+          <video
+            v-else
+            :src="require(`@/assets/images/${item.video}`)"
+            type="video/mp4"
+            controls
+            autoplay
+            muted
+            playsinline
+          ></video>
         </div>
-        <div class="portfolio-description" v-html="item.description"></div>
-      </div>
+        <div class="portfolio-description">
+          <h2 v-if="item.title">{{ item.title }}</h2>
+          <div v-html="item.description"></div>
+          <a
+            v-if="item.url"
+            :href="item.url"
+            class="visit-site"
+            target="_blank"
+            rel="noopener"
+          >
+            Visit {{ item.url.replace(/^https?:\/\//, "") }}
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
     </div>
     <button class="back-to-portfolio" @click="goBack">
-      <span class="arrow-left">&larr;</span> Back to Portfolio
+      <span class="arrow-left" aria-hidden="true">&larr;</span> Back to all
+      projects
     </button>
-  </div>
+  </main>
 </template>
 
 <script>
@@ -66,7 +92,7 @@ export default {
   },
   methods: {
     goBack() {
-      this.$router.push("/portfolio#portfolio");
+      this.$router.push({ path: "/", hash: "#portfolio" });
     },
   },
 };
