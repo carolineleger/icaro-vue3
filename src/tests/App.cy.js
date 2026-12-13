@@ -1,10 +1,12 @@
+import { h } from "vue";
 import { createRouter, createMemoryHistory } from "vue-router";
 import App from "../App.vue";
 
 function makeRouter() {
   return createRouter({
     history: createMemoryHistory(),
-    routes: [{ path: "/", component: { template: '<div class="home-stub" />' } }],
+    // Render function, not a template string: the runtime-only Vue build can't compile templates.
+    routes: [{ path: "/", component: { render: () => h("div", { class: "home-stub" }) } }],
   });
 }
 

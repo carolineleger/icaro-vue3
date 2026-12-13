@@ -26,11 +26,25 @@
     "@vue/cli-plugin-babel": "~5.0.0",
     "@vue/cli-plugin-eslint": "~5.0.0",
     "@vue/cli-service": "~5.0.0",
-    "cypress": "^13.17.0",
+    "cypress": "^16.5.1",
     "eslint": "^8.57.1",
     "eslint-plugin-vue": "^9.33.0",
     "sass": "^1.100.0",
-    "sass-loader": "^14.2.1"
+    "sass-loader": "^14.2.1",
+    "webpack-dev-server": "^6.2.1"
+  },
+  "overrides": {
+    "yorkie": {
+      "cross-spawn": "^7.1.2"
+    },
+    "websocket-driver": "^0.8.3",
+    "serialize-javascript": "^7.1.5",
+    "@vue/cli-service": {
+      "webpack-dev-middleware": "^7.4.6"
+    },
+    "@vue/component-compiler-utils": {
+      "postcss": "^8.5.35"
+    }
   },
   "eslintConfig": {
     "root": true,
@@ -55,7 +69,8 @@
     "overrides": [
       {
         "files": [
-          "**/*.cy.js"
+          "**/*.cy.js",
+          "cypress/**/*.js"
         ],
         "env": {
           "mocha": true
