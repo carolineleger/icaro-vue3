@@ -69,7 +69,8 @@
     "overrides": [
       {
         "files": [
-          "**/*.cy.js"
+          "**/*.cy.js",
+          "cypress/**/*.js"
         ],
         "env": {
           "mocha": true

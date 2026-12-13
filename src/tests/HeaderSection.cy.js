@@ -17,6 +17,6 @@ describe("<HeaderSection />", () => {
     cy.mount(HeaderSection, { global: { plugins: [makeStore()] } });
     cy.get("#scene").should("exist");
     cy.get("#scene > .layer").should("have.length", 3);
-    cy.get("img").should("have.length", 4);
+    cy.get("#scene img").should("have.length", 4);
   });
 });

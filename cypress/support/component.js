@@ -21,6 +21,9 @@ import './commands'
 
 import { mount } from 'cypress/vue'
 
+// Global app styles (normally loaded by App.vue) so components render with real sizes/visibility.
+import '@/assets/sass/main.scss'
+
 Cypress.Commands.add('mount', mount)
 
 // Example use:
